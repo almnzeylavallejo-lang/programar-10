@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agregar números aleatorios y eliminar repetidos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f9f9f9;
+        }
+        h1 {
+            color: #333;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 5px 0;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: white;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #resultados {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+    <h1>Agregar números aleatorios y eliminar repetidos</h1>
+    <button onclick="agregarNumero()">Agregar número aleatorio</button>
+    <button onclick="eliminarRepetidos()">Eliminar repetidos</button>
+
+    <div id="resultados"></div>
+
+    <script>
+        let numeros = [];
+
+        // Función para agregar un número aleatorio entre 1 y 100
+        function agregarNumero() {
+            const numero = Math.floor(Math.random() * 100) + 1;
+            numeros.push(numero);
+            mostrarArreglo("Arreglo actual");
+        }
+
+        // Función para eliminar números repetidos
+        function eliminarRepetidos() {
+            numeros = [...new Set(numeros)];
+            mostrarArreglo("Arreglo sin repetidos");
+        }
+
+        // Función para mostrar el arreglo en pantalla
+        function mostrarArreglo(titulo) {
+            const resultadosDiv = document.getElementById('resultados');
+            resultadosDiv.innerHTML = `
+                <p><strong>${titulo}:</strong> [${numeros.join(', ')}]</p>
+            `;
+        }
+    </script>
+</body>
+</html>
